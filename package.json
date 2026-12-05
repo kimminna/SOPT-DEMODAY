@@ -11,12 +11,17 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
+    "e2e": "pnpm --filter web e2e",
+    "size": "pnpm --filter web size",
+    "analyze": "pnpm --filter web analyze",
+    "lighthouse": "lhci autorun",
     "db:generate": "pnpm --filter @repo/db generate",
     "db:migrate": "pnpm --filter @repo/db migrate",
     "db:seed": "pnpm --filter @repo/db seed",
     "db:studio": "pnpm --filter @repo/db studio"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.14.0",
     "turbo": "^2.3.3",
     "typescript": "^5.7.2"
   }

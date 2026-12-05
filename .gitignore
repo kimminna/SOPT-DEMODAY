@@ -30,6 +30,13 @@ pnpm-debug.log*
 !.vscode/extensions.json
 .idea/
 
+# test / perf artifacts
+playwright-report/
+blob-report/
+test-results/
+playwright/.cache/
+.lighthouseci/
+
 # misc
 coverage/
 *.tsbuildinfo
