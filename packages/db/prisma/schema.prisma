@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// 데모데이에 전시되는 프로젝트 하나
+model Project {
+  id           String   @id @default(cuid())
+  title        String // 프로젝트 이름
+  teamName     String // 팀 이름
+  summary      String // 한 줄 소개
+  description  String // 상세 설명
+  thumbnailUrl String // 대표 이미지 (스토리지 public URL)
+  imageUrls    String[] // 추가 사진들
+  generation   Int? // 기수
+  track        String? // 파트/트랙 (웹/안드로이드/서버 등)
+  demoUrl      String? // 배포/시연 링크
+  githubUrl    String? // 깃허브 링크
+  order        Int      @default(0) // 노출 순서 (오름차순)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([order])
+}
