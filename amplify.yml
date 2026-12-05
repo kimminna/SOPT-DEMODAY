@@ -1,0 +1,30 @@
+# AWS Amplify Hosting 빌드 스펙 (pnpm + Turborepo 모노레포, Next.js SSR)
+# Amplify 콘솔에서 이 레포를 연결하면 이 파일로 빌드/배포(CD)가 자동 실행된다.
+version: 1
+applications:
+  - appRoot: apps/web
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            # 워크스페이스 루트에서 설치해야 하므로 루트로 이동
+            - cd ../..
+            - corepack enable && corepack prepare pnpm@11.18.0 --activate
+            - pnpm install --frozen-lockfile
+            - pnpm --filter @repo/db generate
+            # RDS가 Amplify 빌드 환경에서 접근 가능해야 함(퍼블릭 또는 VPC 연결).
+            # DATABASE_URL은 Amplify 환경변수로 주입.
+            - pnpm --filter @repo/db exec prisma migrate deploy
+        build:
+          commands:
+            - cd ../..
+            - pnpm --filter web build
+      artifacts:
+        # baseDirectory는 appRoot(apps/web) 기준
+        baseDirectory: .next
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - ../../node_modules/**/*
+          - .next/cache/**/*

@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    # ISR 페이지(/)가 빌드 시 프리렌더되며 DB를 조회하므로, 빌드용 임시 Postgres를 띄운다.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: demoday
+          POSTGRES_PASSWORD: demoday
+          POSTGRES_DB: demoday
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U demoday -d demoday"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://demoday:demoday@localhost:5432/demoday?schema=public
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.18.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply migrations (build prerender용 빈 DB)
+        run: pnpm --filter @repo/db exec prisma migrate deploy
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
