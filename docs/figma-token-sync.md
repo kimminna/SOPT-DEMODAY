@@ -1,66 +1,69 @@
 # Figma → 디자인 토큰 자동 동기화 계획
 
-Figma `demoday` 라이브러리(39기 PLAY SOPT)가 바뀌면 `@repo/sds`의 토큰을 자동으로
-업데이트하고, 기준 브랜치(`main`)에 MR(PR)을 올리는 파이프라인이다.
+Figma `demoday` 라이브러리(39기 PLAY SOPT)가 바뀌면 `@repo/sds` 토큰을 갱신하고
+기준 브랜치(`main`)에 MR(PR)을 자동으로 올리는 파이프라인이다.
+
+> Figma Variables REST API는 **Enterprise 플랜 전용**(`file_variables:read`)이라, 본
+> 저장소는 플랜 제약이 없는 **Tokens Studio export 방식(A안)**을 채택한다.
 
 ## 데이터 흐름
 
 ```
-Figma (demoday 라이브러리)
-   │  Variables REST API / Text Styles
+Figma (demoday)
+   │  Tokens Studio 플러그인으로 export + GitHub sync
    ▼
-sync-figma-tokens.mjs ──▶ tokens/figma.tokens.json   (SSOT, W3C Design Tokens)
-   │
+tokens/tokens-studio.json            (디자이너가 push하는 원본 export)
+   │  import-tokens-studio.mjs
    ▼
-build-tokens.mjs ──▶ src/tokens/*.ts · src/styles/tokens.css   (코드 산출물)
-   │
+tokens/figma.tokens.json             (SSOT, W3C Design Tokens)
+   │  build-tokens.mjs
    ▼
-create-pull-request ──▶ main 으로 자동 PR
+src/tokens/*.ts · src/styles/tokens.css   (코드 산출물)
+   │  create-pull-request
+   ▼
+main 으로 자동 PR
 ```
 
-- **SSOT**: `packages/sds/tokens/figma.tokens.json`. Figma가 유일한 진실의 원천이고, 이
-  파일은 사람이 직접 수정하지 않는다.
-- **코드 산출물**: `.ts`(타입 안전 토큰)와 `.css`(CSS 변수 + 타이포 유틸)는 항상 SSOT에서
-  생성된다. 리뷰어는 PR에서 `figma.tokens.json` diff만 보면 변경 내용을 파악할 수 있다.
+- `tokens-studio.json`: Tokens Studio가 쓰는 **원본 export**. 사람이 직접 고치지 않는다.
+- `figma.tokens.json`: 정규화된 **SSOT**. importer가 생성한다.
+- `.ts` / `.css`: SSOT에서 생성되는 **코드 산출물**. 리뷰는 SSOT diff만 보면 된다.
 
-## 트리거 방식 (3가지, 병행 가능)
+## 설정 (디자이너)
 
-워크플로: `.github/workflows/figma-tokens-sync.yml`
+1. Figma에서 **Tokens Studio** 플러그인 설치 후 `demoday` 변수/스타일을 토큰으로 가져온다.
+2. 플러그인 **Settings → Sync → GitHub** 연결:
+   - Repo: `kimminna/SOPT-DEMODAY`
+   - Branch: `design-tokens`
+   - File path: `packages/sds/tokens/tokens-studio.json`
+3. 토큰을 수정하고 **Push to GitHub** → `design-tokens` 브랜치에 export가 올라간다.
 
-1. **수동** (`workflow_dispatch`) — 필요할 때 즉시 실행. 초기 검증용으로 가장 먼저 쓴다.
-2. **주기 실행** (`schedule`, 매일 01:00 UTC) — 웹훅을 못 받아도 하루 한 번은 맞춰진다.
-   가장 단순하고 권한도 적게 든다. **1차 권장안.**
-3. **Figma 웹훅** (`repository_dispatch`) — 디자이너가 라이브러리를 Publish하는 순간
-   반영. 가장 빠르지만 웹훅 수신 엔드포인트가 추가로 필요하다. **2차 확장안.**
+## 트리거 (`.github/workflows/design-tokens-sync.yml`)
 
-세 방식 모두 같은 job을 실행하므로, 처음에는 수동+주기로 시작하고 이후 웹훅을 붙이면 된다.
+| 방식 | 설명 |
+| --- | --- |
+| `push` (design-tokens 브랜치, tokens-studio.json 변경) | Tokens Studio가 push하면 즉시 반영 — **주 경로** |
+| `workflow_dispatch` | 수동 실행 (Actions 탭) |
+| `schedule` (매일 01:00 UTC) | 안전망 |
 
-## 필요한 설정
+워크플로는 `pnpm --filter @repo/sds sync`(import → build)를 실행하고, 변경이 있으면
+`create-pull-request`로 `main`에 PR을 연다. **별도 시크릿이 필요 없다**(GITHUB_TOKEN만 사용).
 
-| 항목 | 값 | 비고 |
-| --- | --- | --- |
-| `secrets.FIGMA_TOKEN` | Figma PAT | `file_variables:read` 스코프. Variables API는 **Enterprise 플랜** 필요 |
-| `secrets.GITHUB_TOKEN` | 기본 제공 | PR 생성용. `permissions: pull-requests: write` 이미 지정 |
+## 로컬에서 수동 실행
 
-> Variables REST API를 못 쓰는 플랜이면: (a) 색상을 **Color Styles**로 관리하고
-> `/v1/files/{key}/styles` + 노드 조회로 추출하거나, (b) Figma 플러그인
-> (Tokens Studio 등)으로 토큰 JSON을 export해 커밋하는 방식으로 대체한다. 이때
-> `sync-figma-tokens.mjs`의 `fetchColors`만 교체하면 나머지 파이프라인은 그대로 쓴다.
+```bash
+# tokens-studio.json 을 갱신한 뒤
+pnpm --filter @repo/sds sync   # import + build
+```
 
-## 웹훅(즉시 반영) 연결 방법
+## 안전장치
 
-1. Figma REST `POST /v2/webhooks` 로 `LIBRARY_PUBLISH` 이벤트 구독, endpoint는
-   GitHub `repository_dispatch` 를 호출하는 작은 함수(예: Vercel Function)로 둔다.
-2. 그 함수가 아래를 호출:
-   ```
-   POST https://api.github.com/repos/<org>/<repo>/dispatches
-   { "event_type": "figma-library-publish" }
-   ```
-3. 워크플로의 `repository_dispatch: types: [figma-library-publish]` 가 받아 실행된다.
-
-## 충돌/안전장치
-
-- 동기화 결과가 기존과 동일하면 스크립트가 파일을 쓰지 않아 **빈 PR이 생기지 않는다.**
-- PR 브랜치는 `feature/figma-tokens-sync` 고정 → 연속 변경 시 같은 PR이 갱신된다.
-- 생성된 `.ts/.css`는 커밋에 포함되지만 리뷰는 SSOT diff 위주로 한다.
+- 변환 결과가 기존과 같으면 파일을 쓰지 않아 **빈 PR이 생기지 않는다.**
+- PR 브랜치 `chore/design-tokens-sync` 고정 → 연속 변경 시 같은 PR이 갱신된다.
 - CI(`ci.yml`)의 typecheck/build가 PR에서 함께 돌아 토큰 변경이 앱을 깨지 않는지 검증한다.
+
+## 참고: Enterprise라면 Variables API 직결도 가능
+
+플랜이 Enterprise로 바뀌면 `file_variables:read` 스코프 토큰으로 `GET
+/v1/files/{key}/variables/local` 를 직접 호출해 `tokens-studio.json` 단계를 생략할 수
+있다. 그 경우 importer를 Variables API fetch 스크립트로 교체하면 나머지 파이프라인
+(SSOT → build → PR)은 그대로 재사용된다.
