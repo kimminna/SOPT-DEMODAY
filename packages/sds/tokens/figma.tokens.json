@@ -63,7 +63,7 @@
     },
     "web_mint": {
       "$type": "color",
-      "$value": "#BFFFEF"
+      "$value": "#B3FFE8"
     }
   },
   "font": {

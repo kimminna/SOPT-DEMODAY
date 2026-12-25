@@ -18,7 +18,7 @@ export const colors = {
   webGray700: "#262936",
   webGray800: "#20232D",
   webGray900: "#101218",
-  webMint: "#BFFFEF",
+  webMint: "#B3FFE8",
 } as const;
 
 export type ColorToken = keyof typeof colors;
@@ -37,5 +37,5 @@ export const colorsByFigmaName: Record<string, string> = {
   "web_gray700": "#262936",
   "web_gray800": "#20232D",
   "web_gray900": "#101218",
-  "web_mint": "#BFFFEF",
+  "web_mint": "#B3FFE8",
 };
