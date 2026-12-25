@@ -22,7 +22,7 @@
     "web_gray700": { "$type": "color", "$value": "#262936" },
     "web_gray800": { "$type": "color", "$value": "#20232D" },
     "web_gray900": { "$type": "color", "$value": "#101218" },
-    "web_mint": { "$type": "color", "$value": "#BFFFEF" }
+    "web_mint": { "$type": "color", "$value": "#A8FFE4" }
   },
   "font": {
     "family": {
