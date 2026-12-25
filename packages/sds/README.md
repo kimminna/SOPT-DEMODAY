@@ -21,10 +21,11 @@ CSS 변수/유틸 클래스가 필요하면 글로벌 CSS에서:
 ## 구조
 
 ```
-tokens/figma.tokens.json   SSOT (W3C Design Tokens, Figma에서 동기화)
-scripts/sync-figma-tokens  Figma → figma.tokens.json
-scripts/build-tokens       figma.tokens.json → src/tokens/*.ts, src/styles/tokens.css
-src/components             ColorSystem(6334-44), TypoSystem(6334-43)
+tokens/tokens-studio.json  Tokens Studio export (디자이너가 push하는 원본)
+tokens/figma.tokens.json   SSOT (W3C Design Tokens)
+scripts/import-tokens-studio  tokens-studio.json → figma.tokens.json
+scripts/build-tokens          figma.tokens.json → src/tokens/*.ts, src/styles/tokens.css
+src/components                ColorSystem(6334-44), TypoSystem(6334-43)
 ```
 
 `src/tokens/*.ts` 와 `src/styles/tokens.css` 는 **자동 생성물**이다. 직접 고치지 말고
@@ -34,8 +35,9 @@ src/components             ColorSystem(6334-44), TypoSystem(6334-43)
 
 | 명령 | 설명 |
 | --- | --- |
+| `pnpm --filter @repo/sds import:tokens` | tokens-studio.json → SSOT |
 | `pnpm --filter @repo/sds generate` | SSOT → 코드 재생성 |
-| `pnpm --filter @repo/sds sync:figma` | Figma → SSOT 동기화 (`FIGMA_TOKEN` 필요) |
+| `pnpm --filter @repo/sds sync` | import + generate (자동화가 실행하는 조합) |
 
 자동화 흐름은 [`docs/figma-token-sync.md`](../../docs/figma-token-sync.md) 참고.
 

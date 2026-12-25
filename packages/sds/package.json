@@ -11,7 +11,8 @@
   },
   "scripts": {
     "generate": "node scripts/build-tokens.mjs",
-    "sync:figma": "node scripts/sync-figma-tokens.mjs",
+    "import:tokens": "node scripts/import-tokens-studio.mjs",
+    "sync": "node scripts/import-tokens-studio.mjs && node scripts/build-tokens.mjs",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
