@@ -7,8 +7,9 @@ const assetBase = process.env.NEXT_PUBLIC_ASSET_BASE_URL ?? "http://localhost:90
 const assetUrl = new URL(assetBase);
 
 const nextConfig: NextConfig = {
-  // 데이터 레이어 패키지를 서버 번들에 트랜스파일해서 포함한다.
-  transpilePackages: ["@repo/db"],
+  // 워크스페이스 패키지(데이터 레이어 @repo/db, 디자인 시스템 @repo/sds)를
+  // 소스 그대로 소비하므로 Next 번들에서 트랜스파일한다.
+  transpilePackages: ["@repo/db", "@repo/sds"],
   images: {
     remotePatterns: [
       {

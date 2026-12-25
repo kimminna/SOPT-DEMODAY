@@ -1,0 +1,162 @@
+/* 자동 생성 파일. 직접 수정 금지. 재생성: pnpm --filter @repo/sds generate */
+:root {
+  --sds-color-web-white: #FFFFFF;
+  --sds-color-web-black: #1B1C26;
+  --sds-color-web-pureblack: #000000;
+  --sds-color-web-gray50: #F7F8FA;
+  --sds-color-web-gray100: #EEF0F4;
+  --sds-color-web-gray200: #E0E4EB;
+  --sds-color-web-gray300: #CAD0DB;
+  --sds-color-web-gray400: #8B94A6;
+  --sds-color-web-gray500: #666E80;
+  --sds-color-web-gray600: #444A59;
+  --sds-color-web-gray700: #262936;
+  --sds-color-web-gray800: #20232D;
+  --sds-color-web-gray900: #101218;
+  --sds-color-web-mint: #BFFFEF;
+
+  --sds-font-pretendard: Pretendard, 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --sds-font-gilroy: Gilroy, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --sds-weight-light: 300;
+  --sds-weight-regular: 400;
+  --sds-weight-medium: 500;
+  --sds-weight-semibold: 600;
+  --sds-weight-extrabold: 800;
+}
+
+.sds-type-head-sb-28 {
+  font-family: var(--sds-font-pretendard);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sds-type-head-sb-22 {
+  font-family: var(--sds-font-pretendard);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sds-type-title-sb-18 {
+  font-family: var(--sds-font-pretendard);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sds-type-title-sb-16 {
+  font-family: var(--sds-font-pretendard);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sds-type-title-m-16 {
+  font-family: var(--sds-font-pretendard);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sds-type-body-r-16 {
+  font-family: var(--sds-font-pretendard);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sds-type-body-m-14 {
+  font-family: var(--sds-font-pretendard);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sds-type-body-r-14 {
+  font-family: var(--sds-font-pretendard);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sds-type-caption-r-12 {
+  font-family: var(--sds-font-pretendard);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sds-type-display-eb-30-en {
+  font-family: var(--sds-font-gilroy);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.5;
+  letter-spacing: 0em;
+}
+
+.sds-type-display-eb-28-en {
+  font-family: var(--sds-font-gilroy);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.5;
+  letter-spacing: 0em;
+}
+
+.sds-type-display-eb-24-en {
+  font-family: var(--sds-font-gilroy);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: 0em;
+}
+
+.sds-type-display-eb-22-en {
+  font-family: var(--sds-font-gilroy);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: 0em;
+}
+
+.sds-type-title-eb-18-en {
+  font-family: var(--sds-font-gilroy);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0em;
+}
+
+.sds-type-title-eb-16-en {
+  font-family: var(--sds-font-gilroy);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0em;
+}
+
+.sds-type-body-l-14-en {
+  font-family: var(--sds-font-gilroy);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0em;
+}
+
+.sds-type-caption-l-12-en {
+  font-family: var(--sds-font-gilroy);
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0em;
+}
