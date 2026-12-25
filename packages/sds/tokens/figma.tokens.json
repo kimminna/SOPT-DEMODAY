@@ -1,0 +1,65 @@
+{
+  "$description": "SOPT Design System SSOT. Figma 'demoday' 컬렉션에서 sync-figma-tokens.mjs 가 동기화하고 build-tokens.mjs 가 코드로 변환한다.",
+  "$figma": {
+    "fileKey": "fHYgJWNuvqPnKLG7WB2zFk",
+    "collection": "demoday",
+    "nodes": {
+      "colorSystem": "6334:44",
+      "typoSystem": "6334:43"
+    }
+  },
+  "color": {
+    "web_white": { "$type": "color", "$value": "#FFFFFF" },
+    "web_black": { "$type": "color", "$value": "#1B1C26" },
+    "web_pureblack": { "$type": "color", "$value": "#000000" },
+    "web_gray50": { "$type": "color", "$value": "#F7F8FA" },
+    "web_gray100": { "$type": "color", "$value": "#EEF0F4" },
+    "web_gray200": { "$type": "color", "$value": "#E0E4EB" },
+    "web_gray300": { "$type": "color", "$value": "#CAD0DB" },
+    "web_gray400": { "$type": "color", "$value": "#8B94A6" },
+    "web_gray500": { "$type": "color", "$value": "#666E80" },
+    "web_gray600": { "$type": "color", "$value": "#444A59" },
+    "web_gray700": { "$type": "color", "$value": "#262936" },
+    "web_gray800": { "$type": "color", "$value": "#20232D" },
+    "web_gray900": { "$type": "color", "$value": "#101218" },
+    "web_mint": { "$type": "color", "$value": "#BFFFEF" }
+  },
+  "font": {
+    "family": {
+      "pretendard": {
+        "$type": "fontFamily",
+        "$value": ["Pretendard", "Pretendard Variable", "-apple-system", "BlinkMacSystemFont", "system-ui", "Roboto", "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "sans-serif"]
+      },
+      "gilroy": {
+        "$type": "fontFamily",
+        "$value": ["Gilroy", "Pretendard", "-apple-system", "BlinkMacSystemFont", "system-ui", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"]
+      }
+    },
+    "weight": {
+      "light": { "$type": "fontWeight", "$value": 300 },
+      "regular": { "$type": "fontWeight", "$value": 400 },
+      "medium": { "$type": "fontWeight", "$value": 500 },
+      "semibold": { "$type": "fontWeight", "$value": 600 },
+      "extrabold": { "$type": "fontWeight", "$value": 800 }
+    }
+  },
+  "typography": {
+    "head_sb_28": { "$type": "typography", "$value": { "fontFamily": "pretendard", "fontWeight": 600, "fontSize": 28, "lineHeight": 1.5, "letterSpacing": "-0.02em" } },
+    "head_sb_22": { "$type": "typography", "$value": { "fontFamily": "pretendard", "fontWeight": 600, "fontSize": 22, "lineHeight": 1.5, "letterSpacing": "-0.02em" } },
+    "title_sb_18": { "$type": "typography", "$value": { "fontFamily": "pretendard", "fontWeight": 600, "fontSize": 18, "lineHeight": 1.5, "letterSpacing": "-0.02em" } },
+    "title_sb_16": { "$type": "typography", "$value": { "fontFamily": "pretendard", "fontWeight": 600, "fontSize": 16, "lineHeight": 1.5, "letterSpacing": "-0.02em" } },
+    "title_m_16": { "$type": "typography", "$value": { "fontFamily": "pretendard", "fontWeight": 500, "fontSize": 16, "lineHeight": 1.5, "letterSpacing": "-0.02em" } },
+    "body_r_16": { "$type": "typography", "$value": { "fontFamily": "pretendard", "fontWeight": 400, "fontSize": 16, "lineHeight": 1.5, "letterSpacing": "-0.02em" } },
+    "body_m_14": { "$type": "typography", "$value": { "fontFamily": "pretendard", "fontWeight": 500, "fontSize": 14, "lineHeight": 1.5, "letterSpacing": "-0.02em" } },
+    "body_r_14": { "$type": "typography", "$value": { "fontFamily": "pretendard", "fontWeight": 400, "fontSize": 14, "lineHeight": 1.5, "letterSpacing": "-0.02em" } },
+    "caption_r_12": { "$type": "typography", "$value": { "fontFamily": "pretendard", "fontWeight": 400, "fontSize": 12, "lineHeight": 1.5, "letterSpacing": "-0.02em" } },
+    "display_eb_30_en": { "$type": "typography", "$value": { "fontFamily": "gilroy", "fontWeight": 800, "fontSize": 30, "lineHeight": 1.5, "letterSpacing": "0em" } },
+    "display_eb_28_en": { "$type": "typography", "$value": { "fontFamily": "gilroy", "fontWeight": 800, "fontSize": 28, "lineHeight": 1.5, "letterSpacing": "0em" } },
+    "display_eb_24_en": { "$type": "typography", "$value": { "fontFamily": "gilroy", "fontWeight": 800, "fontSize": 24, "lineHeight": 1.5, "letterSpacing": "0em" } },
+    "display_eb_22_en": { "$type": "typography", "$value": { "fontFamily": "gilroy", "fontWeight": 800, "fontSize": 22, "lineHeight": 1.5, "letterSpacing": "0em" } },
+    "title_eb_18_en": { "$type": "typography", "$value": { "fontFamily": "gilroy", "fontWeight": 800, "fontSize": 18, "lineHeight": 1.5, "letterSpacing": "0em" } },
+    "title_eb_16_en": { "$type": "typography", "$value": { "fontFamily": "gilroy", "fontWeight": 800, "fontSize": 16, "lineHeight": 1.5, "letterSpacing": "0em" } },
+    "body_l_14_en": { "$type": "typography", "$value": { "fontFamily": "gilroy", "fontWeight": 300, "fontSize": 14, "lineHeight": 1.5, "letterSpacing": "0em" } },
+    "caption_l_12_en": { "$type": "typography", "$value": { "fontFamily": "gilroy", "fontWeight": 300, "fontSize": 12, "lineHeight": 1.5, "letterSpacing": "0em" } }
+  }
+}

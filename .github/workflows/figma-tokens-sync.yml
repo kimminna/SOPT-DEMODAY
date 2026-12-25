@@ -1,0 +1,58 @@
+name: Figma Tokens Sync
+
+on:
+  # 1) 수동 실행
+  workflow_dispatch:
+  # 2) 주기 실행 (매일 01:00 UTC)
+  schedule:
+    - cron: "0 1 * * *"
+  # 3) Figma 웹훅(LIBRARY_PUBLISH) → repository_dispatch 로 즉시 트리거
+  repository_dispatch:
+    types: [figma-library-publish]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.18.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync tokens from Figma
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+        run: pnpm --filter @repo/sds sync:figma
+
+      - name: Regenerate token code
+        run: pnpm --filter @repo/sds generate
+
+      - name: Open PR on change
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: feature/figma-tokens-sync
+          base: main
+          commit-message: "chore(sds): sync design tokens from Figma"
+          title: "chore(sds): Figma 디자인 토큰 동기화"
+          body: |
+            Figma `demoday` 라이브러리의 변경사항을 `@repo/sds` 토큰에 반영합니다.
+
+            - `tokens/figma.tokens.json` (SSOT) 갱신
+            - `src/tokens/*.ts`, `src/styles/tokens.css` 재생성
+
+            > 이 PR은 Figma Tokens Sync 워크플로가 자동 생성했습니다.
+          labels: design-system, automated
+          add-paths: |
+            packages/sds/tokens/figma.tokens.json
+            packages/sds/src/tokens/
+            packages/sds/src/styles/
