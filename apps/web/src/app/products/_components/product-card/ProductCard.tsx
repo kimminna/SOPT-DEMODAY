@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Project } from "@repo/db";
 import { Tag } from "./Tag";
 
@@ -8,14 +9,17 @@ export interface ProductCardProps {
 
 export const ProductCard = ({ project }: ProductCardProps) => {
   return (
-    <article className="flex w-full flex-col gap-4">
+    <Link
+      href={`/products/${project.id}`}
+      className="group flex w-full flex-col gap-4 rounded-[10px] focus-visible:[outline:2px_solid_var(--sds-color-web-mint)] focus-visible:[outline-offset:4px]"
+    >
       <div className="relative aspect-[332/187] w-full overflow-hidden rounded-[10px] bg-(--sds-color-web-gray700)">
         <Image
           src={project.thumbnailUrl}
           alt={project.teamName}
           fill
           sizes="(max-width: 768px) 100vw, 332px"
-          className="object-cover"
+          className="object-cover transition duration-300 group-hover:scale-105"
         />
       </div>
       <div className="flex w-full flex-col gap-2">
@@ -29,6 +33,6 @@ export const ProductCard = ({ project }: ProductCardProps) => {
           {project.summary}
         </p>
       </div>
-    </article>
+    </Link>
   );
 };

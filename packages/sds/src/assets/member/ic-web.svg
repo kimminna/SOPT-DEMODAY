@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="img_symbol_web">
+<path id="Vector" d="M15.825 4.0725C14.3625 4.0725 13.185 5.25 13.185 6.705C13.185 8.16 14.3625 9.345 15.825 9.345C17.28 9.345 18.4575 8.16 18.4575 6.705C18.4575 5.25 17.28 4.0725 15.825 4.0725Z" fill="url(#paint0_linear_0_242)"/>
+<path id="Vector_2" d="M8.115 14.6175C6.66 14.6175 5.4825 15.8025 5.4825 17.2575C5.4825 18.7125 6.66 19.89 8.115 19.89C9.57 19.89 10.755 18.7125 10.755 17.2575C10.755 15.8025 9.57 14.6175 8.115 14.6175Z" fill="url(#paint1_linear_0_242)"/>
+<path id="Vector_3" d="M11.3775 18.3075C11.565 19.7775 12.8925 20.8125 14.3325 20.6325C15.78 20.445 16.8 19.11 16.6125 17.64C16.425 16.1775 15.105 15.135 13.6575 15.3225C12.21 15.5025 11.19 16.845 11.3775 18.3075Z" fill="white" style="fill:white;fill-opacity:1;"/>
+<path id="Vector_4" d="M21.165 11.67C20.9775 10.2 19.65 9.165 18.21 9.345C16.7625 9.5325 15.7425 10.8675 15.93 12.3375C15.93 12.345 15.9375 12.36 15.9375 12.3675C16.1025 13.8225 15.09 15.1425 13.6575 15.3225C15.0975 15.1425 16.4175 16.1775 16.605 17.6475C16.425 16.185 17.43 14.85 18.87 14.6625C18.8775 14.655 18.8775 14.655 18.885 14.655C20.3325 14.475 21.345 13.1325 21.165 11.67Z" fill="url(#paint2_linear_0_242)"/>
+<path id="Vector_5" d="M12.6225 5.685C12.435 4.215 11.115 3.18 9.6675 3.36C8.2275 3.5475 7.2075 4.8825 7.395 6.3525C7.5825 7.815 8.9025 8.8575 10.35 8.67C11.79 8.49 12.81 7.1475 12.6225 5.685Z" fill="white" style="fill:white;fill-opacity:1;"/>
+<path id="Vector_6" d="M2.8425 12.3225C3.03 13.7925 4.35 14.8275 5.7975 14.6475C7.2375 14.46 8.2575 13.125 8.07 11.655C8.07 11.6475 8.07 11.625 8.07 11.625C7.905 10.17 8.9175 8.85 10.35 8.67C8.9025 8.85 7.5825 7.815 7.395 6.345C7.5825 7.8075 6.57 9.1425 5.1375 9.33C5.13 9.3375 5.1225 9.3375 5.1225 9.3375C3.675 9.5175 2.655 10.86 2.8425 12.3225Z" fill="url(#paint3_linear_0_242)"/>
+<path id="Vector_7" d="M11.9475 14.625C10.4925 14.625 9.315 13.4475 9.315 11.985C9.315 10.53 10.4925 9.3525 11.9475 9.3525C13.4025 9.3525 14.5875 10.53 14.5875 11.985C14.5875 13.4475 13.4025 14.625 11.9475 14.625Z" fill="url(#paint4_linear_0_242)"/>
+<path id="Vector_8" d="M13.0875 11.6475C13.35 11.7975 13.35 12.18 13.0875 12.33L11.67 13.1475C11.4075 13.2975 11.085 13.11 11.085 12.8025V11.1675C11.085 10.8675 11.4075 10.68 11.67 10.83L13.0875 11.6475Z" fill="#1B1C26" style="fill:#1B1C26;fill:color(display-p3 0.1059 0.1098 0.1490);fill-opacity:1;"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_242" x1="16.125" y1="4.05" x2="17.7" y2="8.55" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+<stop offset="1" stop-color="#CAFFF2" style="stop-color:#CAFFF2;stop-color:color(display-p3 0.7922 1.0000 0.9490);stop-opacity:1;"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_242" x1="8.475" y1="14.625" x2="10.05" y2="19.125" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+<stop offset="1" stop-color="#CAFFF2" style="stop-color:#CAFFF2;stop-color:color(display-p3 0.7922 1.0000 0.9490);stop-opacity:1;"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_242" x1="15.675" y1="15.9" x2="18.225" y2="9.225" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+<stop offset="1" stop-color="#C9FFF1" style="stop-color:#C9FFF1;stop-color:color(display-p3 0.7882 1.0000 0.9451);stop-opacity:1;"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_242" x1="8.325" y1="8.1" x2="5.775" y2="14.775" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+<stop offset="1" stop-color="#C9FFF1" style="stop-color:#C9FFF1;stop-color:color(display-p3 0.7882 1.0000 0.9451);stop-opacity:1;"/>
+</linearGradient>
+<linearGradient id="paint4_linear_0_242" x1="14.175" y1="14.325" x2="5.625" y2="13.575" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BFFFEF" style="stop-color:#BFFFEF;stop-color:color(display-p3 0.7490 1.0000 0.9373);stop-opacity:1;"/>
+<stop offset="1" stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+</linearGradient>
+</defs>
+</svg>

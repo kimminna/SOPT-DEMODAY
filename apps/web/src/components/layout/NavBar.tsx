@@ -8,6 +8,7 @@ import demodayLogo from "@repo/sds/assets/navbar/demoday-logo.svg";
 import icMenu from "@repo/sds/assets/navbar/ic-menu.svg";
 import icClose from "@repo/sds/assets/navbar/ic-close.svg";
 import icLink from "@repo/sds/assets/navbar/ic-link.svg";
+import icBack from "@repo/sds/assets/navbar/ic-back.svg";
 
 export interface NavItem {
   label: string;
@@ -17,6 +18,8 @@ export interface NavItem {
 
 export interface NavBarProps {
   items: NavItem[];
+  /** 지정 시 로고 대신 뒤로가기 + 제목을 표시한다(상세 페이지). */
+  back?: { href: string; title: string };
 }
 
 const focusRing =
@@ -79,7 +82,7 @@ const ItemLink = ({
   );
 };
 
-export const NavBar = ({ items }: NavBarProps) => {
+export const NavBar = ({ items, back }: NavBarProps) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -89,14 +92,30 @@ export const NavBar = ({ items }: NavBarProps) => {
       style={{ backgroundColor: "var(--sds-color-web-black)" }}
     >
       <div className="flex h-16 items-center justify-between pl-5 pr-2.5 md:pl-10 md:pr-7.5">
-        <Link
-          href="/"
-          aria-label="SOPT 데모데이 홈"
-          onClick={() => setOpen(false)}
-          className={`inline-flex cursor-pointer ${focusRing}`}
-        >
-          <Image src={demodayLogo} alt="SOPT 데모데이" width={61} height={28} priority />
-        </Link>
+        {back ? (
+          <div className="flex items-center gap-1">
+            <Link
+              href={back.href}
+              aria-label="뒤로 가기"
+              onClick={() => setOpen(false)}
+              className={`inline-flex cursor-pointer ${focusRing}`}
+            >
+              <Image src={icBack} alt="" width={24} height={24} aria-hidden />
+            </Link>
+            <span className="sds-type-display-eb-22-en text-(--sds-color-web-white)">
+              {back.title}
+            </span>
+          </div>
+        ) : (
+          <Link
+            href="/"
+            aria-label="SOPT 데모데이 홈"
+            onClick={() => setOpen(false)}
+            className={`inline-flex cursor-pointer ${focusRing}`}
+          >
+            <Image src={demodayLogo} alt="SOPT 데모데이" width={61} height={28} priority />
+          </Link>
+        )}
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="주요">
           {items.map((item) => (

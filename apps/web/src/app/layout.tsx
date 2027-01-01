@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { NavBar } from "@/components/layout/NavBar";
-import type { NavItem } from "@/components/layout/NavBar";
 import { Footer } from "@/components/layout/Footer";
 
 const pretendard = localFont({
@@ -17,12 +15,6 @@ export const metadata: Metadata = {
   description: "SOPT 데모데이 프로젝트 전시",
 };
 
-const NAV_ITEMS: NavItem[] = [
-  { label: "홈", href: "/" },
-  { label: "프로덕트 소개", href: "/product" },
-  { label: "공식 홈페이지", href: "https://sopt.org", external: true },
-];
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -36,7 +28,6 @@ export default function RootLayout({
             color: "var(--foreground)",
           }}
         >
-          <NavBar items={NAV_ITEMS} />
           <main className="flex-1">{children}</main>
           <Footer />
         </div>
