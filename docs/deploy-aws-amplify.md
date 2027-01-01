@@ -2,13 +2,16 @@
 
 Next.js(App Router, SSR)를 **AWS Amplify Hosting**에 배포한다. Amplify가 git 연동 **CD**(푸시 시 자동 빌드/배포)를 담당하고, GitHub Actions(`.github/workflows/ci.yml`)가 **CI 품질 게이트**(typecheck·lint·build)를 담당한다.
 
+**배포는 `release` 브랜치 기준이다.** `develop`은 통합 브랜치이고, 배포할 시점에 `develop` → `release`로 올리면(머지/푸시) Amplify가 `release`를 빌드·배포한다.
+
 ```
-GitHub(main 푸시)
-   ├─ GitHub Actions: typecheck / lint / build   ← CI 게이트
-   └─ Amplify: amplify.yml로 빌드 → SSR 호스팅     ← CD
-            │
-            ├─ RDS for PostgreSQL   (DATABASE_URL)
-            └─ S3 (+ CloudFront)    (이미지, NEXT_PUBLIC_ASSET_BASE_URL)
+develop (통합)  ──merge──▶  release (배포 트리거)
+   │                         │
+   │                         ├─ Amplify: amplify.yml로 빌드 → SSR 호스팅   ← CD
+   │                         │        ├─ RDS for PostgreSQL (DATABASE_URL)
+   │                         │        └─ S3 (+ CloudFront)  (이미지)
+   └─────────── GitHub Actions: typecheck / lint / build / e2e ───────────┘
+                (develop·release 푸시 + PR에서 실행)                ← CI 게이트
 ```
 
 로컬의 Docker(Postgres/S3Mock)는 **로컬 개발 전용**이고 프로덕션과 무관하다. 프로덕션에선 RDS와 S3로 대체된다.
@@ -26,9 +29,11 @@ GitHub(main 푸시)
 - 공개 URL 베이스 확보: `https://<bucket>.s3.<region>.amazonaws.com` 또는 CloudFront 도메인.
 
 ### 3. Amplify 앱 연결
-- Amplify 콘솔 → **Host web app** → GitHub 레포 연결 → 브랜치 `main`.
+- Amplify 콘솔 → **Host web app** → GitHub 레포 연결 → **배포 브랜치 `release`**.
+  - (`develop`은 연결하지 않거나 별도 프리뷰로 둔다. 프로덕션 배포는 `release`에서만 일어난다.)
 - 모노레포 감지: **app root = `apps/web`** 로 지정. 루트의 `amplify.yml`이 사용된다.
 - Next.js SSR은 Amplify가 자동 감지(WEB_COMPUTE).
+- 배포: `develop`에서 검증이 끝나면 `release`로 머지/푸시 → Amplify가 자동 빌드·배포.
 
 ### 4. Amplify 환경변수
 콘솔 → App settings → Environment variables:
@@ -66,7 +71,7 @@ pnpm --filter @repo/db exec tsx prisma/seed.ts
 
 ## 성능 (권장)
 
-프로젝트 목록은 자주 바뀌지 않으므로, 배포 시 `apps/web/src/app/page.tsx`·`projects/[id]/page.tsx`의
+프로젝트 목록은 자주 바뀌지 않으므로, 배포 시 `apps/web/src/app/products/page.tsx`의
 `export const dynamic = "force-dynamic"`를 **ISR**로 바꾸면 대부분의 요청이 캐시된 HTML로 나가 훨씬 빠르다:
 
 ```ts
