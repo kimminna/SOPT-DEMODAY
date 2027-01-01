@@ -55,16 +55,21 @@ if has_docker; then
   say "DB 마이그레이션"
   pnpm --filter @repo/db exec dotenv -e ../../.env -- prisma migrate deploy
 
+  # ISR(프리렌더)이 시드 데이터를 반영하도록 build 이전에 seed 한다(CI와 동일 순서).
+  say "시드 데이터"
+  pnpm db:seed
+
   say "Typecheck"; pnpm typecheck
   say "Lint";      pnpm lint
-  say "Build";     pnpm build
+  # TURBO_FORCE: ISR 프리렌더가 방금 seed한 데이터를 반영하도록 turbo 캐시를 무시하고 실제 빌드한다.
+  say "Build";     TURBO_FORCE=true pnpm build
   say "Bundle size"; pnpm size
 
   if [ "${SKIP_E2E:-0}" = "1" ]; then
     warn "SKIP_E2E=1 → E2E 생략"
   else
-    say "시드 데이터"
-    pnpm db:seed
+    # 이전 실행의 잔여 서버가 3000을 잡고 stale 빌드를 서빙하는 것을 방지한다.
+    lsof -ti tcp:3000 2>/dev/null | xargs -r kill -9 2>/dev/null || true
     say "E2E (Playwright)"
     pnpm e2e
   fi
