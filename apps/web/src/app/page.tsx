@@ -1,3 +1,1 @@
-export default function HomePage() {
-  return null;
-}
+export { default, revalidate } from "./products/page";

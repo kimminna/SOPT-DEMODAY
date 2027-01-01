@@ -1,17 +1,23 @@
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
 @import "@repo/sds/styles/tokens.css";
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0b;
+  --background: var(--sds-color-web-black);
   --foreground: #ededed;
+
+  --sds-font-pretendard: var(--font-pretendard), -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --sds-font-gilroy: var(--font-pretendard), -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
-html {
+html,
+body {
+  background: var(--background);
   color-scheme: dark;
 }
 
 body {
-  background: #ffffff;
+  font-family: var(--sds-font-pretendard);
   -webkit-font-smoothing: antialiased;
 }

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function DesignSystemPage() {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
+    <div className="px-6 py-10" style={{ display: "flex", flexDirection: "column", gap: 40 }}>
       <section>
         <h1 className="text-3xl font-bold tracking-tight">Design System</h1>
         <p className="mt-2 text-white/60">
