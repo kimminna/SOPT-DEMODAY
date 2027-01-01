@@ -9,18 +9,15 @@ import icMenu from "@repo/sds/assets/navbar/ic-menu.svg";
 import icClose from "@repo/sds/assets/navbar/ic-close.svg";
 import icLink from "@repo/sds/assets/navbar/ic-link.svg";
 
-type NavItem = { label: string; href: string; external?: boolean };
+export interface NavItem {
+  label: string;
+  href: string;
+  external?: boolean;
+}
 
-const NAV_ITEMS: NavItem[] = [
-  { label: "홈", href: "/" },
-  { label: "프로덕트 소개", href: "/product" },
-  { label: "공식 홈페이지", href: "https://sopt.org", external: true },
-];
-
-const isActive = (pathname: string, item: NavItem) => {
-  if (item.external) return false;
-  return item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-};
+export interface NavBarProps {
+  items: NavItem[];
+}
 
 const focusRing =
   "rounded-md focus-visible:[outline:2px_solid_var(--sds-color-web-mint)] focus-visible:[outline-offset:2px]";
@@ -28,13 +25,16 @@ const focusRing =
 const label16 =
   "font-semibold text-[16px] leading-[1.5] tracking-[-0.02em] whitespace-nowrap";
 
+const isActive = (pathname: string, item: NavItem) => {
+  if (item.external) return false;
+  return item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+};
+
 const NavLabel = ({ item, active }: { item: NavItem; active: boolean }) => (
   <span
     className={label16}
     style={{
-      color: active
-        ? "var(--sds-color-web-mint)"
-        : "var(--sds-color-web-gray300)",
+      color: active ? "var(--sds-color-web-mint)" : "var(--sds-color-web-gray300)",
     }}
   >
     {item.label}
@@ -79,12 +79,15 @@ const ItemLink = ({
   );
 };
 
-export const NavBar = () => {
+export const NavBar = ({ items }: NavBarProps) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="w-full" style={{ backgroundColor: "var(--sds-color-web-black)" }}>
+    <header
+      className="sticky top-0 z-50 w-full"
+      style={{ backgroundColor: "var(--sds-color-web-black)" }}
+    >
       <div className="flex h-16 items-center justify-between pl-5 pr-2.5 md:pl-10 md:pr-7.5">
         <Link
           href="/"
@@ -96,7 +99,7 @@ export const NavBar = () => {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="주요">
-          {NAV_ITEMS.map((item) => (
+          {items.map((item) => (
             <ItemLink
               key={item.label}
               item={item}
@@ -125,7 +128,7 @@ export const NavBar = () => {
       >
         <nav id="navbar-mobile-menu" aria-label="모바일" className="overflow-hidden" inert={!open}>
           <div className="flex flex-col gap-0.5 py-2">
-            {NAV_ITEMS.map((item) => (
+            {items.map((item) => (
               <ItemLink
                 key={item.label}
                 item={item}
