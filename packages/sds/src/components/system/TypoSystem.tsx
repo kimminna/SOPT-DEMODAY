@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import { colorsByFigmaName, typography, fontFamily } from "../tokens";
-import type { TypographyToken } from "../tokens";
+import { colorsByFigmaName, typography, fontFamily } from "../../tokens";
+import type { TypographyToken } from "../../tokens";
 
 // Figma demoday — Typo System (node 6334-43). 행은 토큰 스타일로 렌더되고 메타데이터는 토큰 값에서 파생한다.
 const KOREAN_ROWS: TypographyToken[] = [

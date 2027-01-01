@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { colorsByFigmaName, typography } from "../tokens";
+import { colorsByFigmaName, typography } from "../../tokens";
 
 // Figma demoday — Color System (node 6334-44)
 type Swatch = { name: string; border?: boolean };
