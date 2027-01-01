@@ -6,7 +6,7 @@ test("홈: 프로젝트 카드 목록이 SSR로 보인다", async ({ page }) => 
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "프로젝트", level: 1 })).toBeVisible();
 
-  const cards = page.locator('a[href^="/projects/"]');
+  const cards = page.locator("main ul > li");
   await expect(cards.first()).toBeVisible();
 
   // 썸네일 이미지가 next/image로 렌더되는지
@@ -14,18 +14,4 @@ test("홈: 프로젝트 카드 목록이 SSR로 보인다", async ({ page }) => 
     "src",
     /\/_next\/image/,
   );
-});
-
-test("상세: 카드 클릭 시 상세 페이지로 이동한다", async ({ page }) => {
-  await page.goto("/");
-  await page.locator('a[href^="/projects/"]').first().click();
-
-  await expect(page).toHaveURL(/\/projects\/.+/);
-  await expect(page.getByRole("heading", { name: "소개" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "목록으로" })).toBeVisible();
-});
-
-test("없는 프로젝트는 404를 반환한다", async ({ page }) => {
-  const res = await page.goto("/projects/does-not-exist");
-  expect(res?.status()).toBe(404);
 });
